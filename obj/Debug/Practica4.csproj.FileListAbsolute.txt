@@ -1,0 +1,11 @@
+C:\Users\chapa\source\repos\Topicos Avanzados\Practica4\Practica4\bin\Debug\Practica4.exe.config
+C:\Users\chapa\source\repos\Topicos Avanzados\Practica4\Practica4\bin\Debug\Practica4.exe
+C:\Users\chapa\source\repos\Topicos Avanzados\Practica4\Practica4\bin\Debug\Practica4.pdb
+C:\Users\chapa\source\repos\Topicos Avanzados\Practica4\Practica4\obj\Debug\Practica4.csproj.AssemblyReference.cache
+C:\Users\chapa\source\repos\Topicos Avanzados\Practica4\Practica4\obj\Debug\Practica4.Properties.Resources.resources
+C:\Users\chapa\source\repos\Topicos Avanzados\Practica4\Practica4\obj\Debug\Practica4.csproj.GenerateResource.cache
+C:\Users\chapa\source\repos\Topicos Avanzados\Practica4\Practica4\obj\Debug\Practica4.csproj.CoreCompileInputs.cache
+C:\Users\chapa\source\repos\Topicos Avanzados\Practica4\Practica4\obj\Debug\Practica4.exe
+C:\Users\chapa\source\repos\Topicos Avanzados\Practica4\Practica4\obj\Debug\Practica4.pdb
+C:\Users\chapa\source\repos\Topicos Avanzados\Practica4\Practica4\obj\Debug\Practica4.exe.config
+C:\Users\chapa\source\repos\Topicos Avanzados\Practica4\Practica4\obj\Debug\Practica4.Form1.resources
