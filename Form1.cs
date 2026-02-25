@@ -14,10 +14,10 @@ namespace Practica4
         Timer timerEnemiga = new Timer();
 
         //-- Constantes -----
-        const int TAMANO_WIDTH_FORM = 600;
-        const int TAMANO_HEIGHT_FORM = 600;
-        const int TAMANO_CUADRO = 40;
-
+        const int TAMANO_WIDTH_FORM = 800;
+        const int TAMANO_HEIGHT_FORM = 800;
+        const int TAMANO_CUADRO = 80;
+        const int ENEMIGA_MAX_LARGO = 24;
         //-- Variables para el movimiento -----
         float desplazamiento = 0;
         float velocidadFlote = 0.2f;
@@ -55,7 +55,7 @@ namespace Practica4
 
             imagenComida = Resources.Manzana;
             imagenCabeza = Resources.CabezaSerpiente;
-            imagenCabezaEnemiga = Resources.CabezaSerpienteEnemiga;
+            imagenCabezaEnemiga = Resources.CabezaEnemiga;
 
             IniciarJuego();
             GenerarComida();
@@ -71,7 +71,7 @@ namespace Practica4
             timerJuego.Tick += MoverSerpiente;
             timerJuego.Start();
 
-            timerEnemiga.Interval = 230; // Más lenta que el jugador
+            timerEnemiga.Interval = 330; // Más lenta que el jugador
             timerEnemiga.Tick += MovimientoSerpienteEnemiga;
             timerEnemiga.Start();
         }
@@ -112,6 +112,7 @@ namespace Practica4
             // ── Tablero ──────────────────────────────────────────
             Brush verdeOscuro = new SolidBrush(Color.FromArgb(162, 209, 73));
             Brush verdeClaro = new SolidBrush(Color.FromArgb(170, 215, 81));
+
 
             for (int x = 0; x < this.ClientSize.Width; x += TAMANO_CUADRO)
             {
@@ -154,8 +155,8 @@ namespace Practica4
 
                 // Colores alternos de Google (Verde oscuro y verde medio)
                 Color colorCuerpo = (i % 2 == 0)
-                    ? Color.FromArgb(74, 117, 44)  // Verde oscuro
-                    : Color.FromArgb(87, 138, 52); // Verde un poco más claro
+                    ? Color.FromArgb(47, 171, 44) // Verde oscuro
+                    : Color.FromArgb(255, 132, 255, 132); // Verde un poco más claro
 
                 using (Brush cuerpoBrush = new SolidBrush(colorCuerpo))
                 {
@@ -169,10 +170,9 @@ namespace Practica4
             for (int i = 1; i < segmentosSerpienteEnemiga.Count; i++)
             {
                 Point seg = segmentosSerpienteEnemiga[i];
-                // Colores alternos de Google (Rojo oscuro y rojo medio)
                 Color colorCuerpoEnemigo = (i % 2 == 0)
-                    ? Color.FromArgb(156, 39, 30)  // Rojo oscuro
-                    : Color.FromArgb(244, 67, 54); // Rojo un poco más claro
+                    ? Color.FromArgb(255, 179, 18, 26) // Rojo oscuro
+                    : Color.FromArgb(255, 239, 24, 33); // Rojo un poco más claro
                 using (Brush cuerpoBrushEnemigo = new SolidBrush(colorCuerpoEnemigo))
                 {
                     g.FillRectangle(cuerpoBrushEnemigo, seg.X, seg.Y, TAMANO_CUADRO, TAMANO_CUADRO);
@@ -327,19 +327,19 @@ namespace Practica4
             {
                 case Keys.Up:
                 case Keys.W:
-                    if (!abajo) { arriba = true; abajo = izquierda = derecha = false; anguloCabeza = 180; }
+                    if (!abajo) { arriba = true; abajo = izquierda = derecha = false; anguloCabeza = 0; }
                     break;
                 case Keys.Down:
                 case Keys.S:
-                    if (!arriba) { abajo = true; arriba = izquierda = derecha = false; anguloCabeza = 0; }
+                    if (!arriba) { abajo = true; arriba = izquierda = derecha = false; anguloCabeza = 180; }
                     break;
                 case Keys.Left:
                 case Keys.A:
-                    if (!derecha) { izquierda = true; arriba = abajo = derecha = false; anguloCabeza = 90; }
+                    if (!derecha) { izquierda = true; arriba = abajo = derecha = false; anguloCabeza = 270; }
                     break;
                 case Keys.Right:
                 case Keys.D:
-                    if (!izquierda) { derecha = true; arriba = abajo = izquierda = false; anguloCabeza = 270; }
+                    if (!izquierda) { derecha = true; arriba = abajo = izquierda = false; anguloCabeza = 90; }
                     break;
             }
         }
@@ -357,7 +357,7 @@ namespace Practica4
 
             arriba = abajo = izquierda = false;
             derecha = true;
-            anguloCabeza = 270;
+            anguloCabeza = 90;
 
             this.Invalidate();
         }
@@ -408,7 +408,7 @@ namespace Practica4
             timerEnemiga.Stop();
             temporizadorAnimacion.Stop();
             timerJuego.Stop();
-            MessageBox.Show($"¡Te tocaste la cola! Tu puntuación final es: {puntuacion}", "PERDISTE", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show($"Te tocaste la cola. Tu puntuación final es: {puntuacion}", "PERDISTE", MessageBoxButtons.OK, MessageBoxIcon.Information);
             this.Close();
         }
 
@@ -530,10 +530,10 @@ namespace Practica4
             direccionEnemigaY = nuevaDireccionY;
 
             //Se ajusta el visual de la cabeza enemiga según la dirección
-            if (direccionEnemigaX > 0) anguloCabezaEnemiga = 270; // Derecha
-            else if (direccionEnemigaX < 0) anguloCabezaEnemiga = 90; // Izquierda
-            else if (direccionEnemigaY > 0) anguloCabezaEnemiga = 0; // Abajo
-            else if (direccionEnemigaY < 0) anguloCabezaEnemiga = 180; // Arriba
+            if (direccionEnemigaX > 0) anguloCabezaEnemiga = 90; // Derecha
+            else if (direccionEnemigaX < 0) anguloCabezaEnemiga = 270; // Izquierda
+            else if (direccionEnemigaY > 0) anguloCabezaEnemiga = 180; // Abajo
+            else if (direccionEnemigaY < 0) anguloCabezaEnemiga = 0; // Arriba
 
             int nx = cabezaEnemiga.X + (direccionEnemigaX * TAMANO_CUADRO);
             int ny = cabezaEnemiga.Y + (direccionEnemigaY * TAMANO_CUADRO);
@@ -545,49 +545,122 @@ namespace Practica4
             segmentosSerpienteEnemiga.Insert(0, new Point(nx, ny));
             segmentosSerpienteEnemiga.RemoveAt(segmentosSerpienteEnemiga.Count - 1);
 
-            VerificarColisionEnemiga();
+            VerificarAutoColisionEnemiga();
+            VerificarColisionEnemigaVsJugador();
+            this.Invalidate();
 
         }
-        public void PerderJuegoPorEnemiga()
+        public void VerificarAutoColisionEnemiga()
         {
-            timerEnemiga.Stop();
-            temporizadorAnimacion.Stop();
-            timerJuego.Stop();
-            MessageBox.Show($"¡La serpiente enemiga te ha atrapado! Tu puntuacion final es: {puntuacion}", "PERDISTE", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            this.Close();
-        }
-        public void VerificarColisionEnemiga()
-        {
-            if (segmentosSerpienteEnemiga.Count == 0) return;
+            if (segmentosSerpienteEnemiga.Count < 2) return;
+
             Point cabezaEnemiga = segmentosSerpienteEnemiga[0];
-            Point cabezaJugador = segmentosSerpiente[0];
-            foreach (Point seg in segmentosSerpienteEnemiga)
+
+            for (int i = 1; i < segmentosSerpienteEnemiga.Count; i++)
             {
-                if (cabezaEnemiga == cabezaJugador)
+                if (cabezaEnemiga == segmentosSerpienteEnemiga[i])
                 {
-                    PerderJuegoPorEnemiga();
+                    // Quitar 2 segmentos del final (o los que haya disponibles)
+                    int aQuitar = Math.Min(2, segmentosSerpienteEnemiga.Count - 1);
+                    for (int q = 0; q < aQuitar; q++)
+                        segmentosSerpienteEnemiga.RemoveAt(segmentosSerpienteEnemiga.Count - 1);
+
+                    puntuacion++; // El jugador gana 1 punto
+
+                    // Si la enemiga quedó sin cuerpo, desaparece
+                    if (segmentosSerpienteEnemiga.Count <= 1)
+                    {
+                        segmentosSerpienteEnemiga.Clear();
+                        timerEnemiga.Stop();
+                    }
                     return;
                 }
             }
+        }
+        // Todas las formas en que la enemiga puede tocar al jugador
+        public void VerificarColisionEnemigaVsJugador()
+        {
+            if (segmentosSerpienteEnemiga.Count == 0) return;
+            if (segmentosSerpiente.Count == 0) return;
 
-            // Si la cabeza enemiga colisiona con cualquier segmento del jugador
+            Point cabezaEnemiga = segmentosSerpienteEnemiga[0];
+            Point cabezaJugador = segmentosSerpiente[0];
+
+            // ── Caso 1: cabeza enemiga vs cabeza jugador → game over directo ──
+            if (cabezaEnemiga == cabezaJugador)
+            {
+                PerderJuego("¡La serpiente enemiga te ha atrapado!");
+                return;
+            }
+
+            // ── Caso 2: cabeza enemiga vs cuerpo del jugador ──
             for (int i = 1; i < segmentosSerpiente.Count; i++)
             {
                 if (cabezaEnemiga == segmentosSerpiente[i])
                 {
-                    segmentosSerpiente.RemoveAt(i); // Elimina el segmento del jugador que colisionó con la cabeza enemiga
-                    //La serpiente enemig gana un segmento por cada segmento del jugador que le quite, pero no puede crecer más de 24 segmentos
-                    if (segmentosSerpienteEnemiga.Count < 24)
-                        segmentosSerpienteEnemiga.Add(segmentosSerpienteEnemiga[segmentosSerpienteEnemiga.Count - 1]);
+                    segmentosSerpiente.RemoveAt(i); // jugador pierde 1 segmento
+                    CrecerEnemiga();                // enemiga crece 1
 
-                    // El jugador se quedó sin cuerpo, por lo que pierde el juego
                     if (segmentosSerpiente.Count <= 1)
+                        PerderJuego("¡La serpiente enemiga te ha atrapado!");
+                    return;
+                }
+            }
+
+            // ── Caso 3: cuerpo enemiga vs cabeza del jugador ──
+            for (int i = 1; i < segmentosSerpienteEnemiga.Count; i++)
+            {
+                if (segmentosSerpienteEnemiga[i] == cabezaJugador)
+                {
+                    // Jugador pierde el último segmento de su cola
+                    if (segmentosSerpiente.Count > 1)
+                        segmentosSerpiente.RemoveAt(segmentosSerpiente.Count - 1);
+
+                    CrecerEnemiga(); // enemiga crece 1
+
+                    if (segmentosSerpiente.Count <= 1)
+                        PerderJuego("¡La serpiente enemiga te ha atrapado!");
+                    return;
+                }
+            }
+
+            // ── Caso 4: cuerpo enemiga vs cuerpo del jugador ──
+            for (int i = 1; i < segmentosSerpienteEnemiga.Count; i++)
+            {
+                for (int j = 1; j < segmentosSerpiente.Count; j++)
+                {
+                    if (segmentosSerpienteEnemiga[i] == segmentosSerpiente[j])
                     {
-                        PerderJuegoPorEnemiga();
+                        segmentosSerpiente.RemoveAt(j); // jugador pierde 1 segmento
+                        CrecerEnemiga();                // enemiga crece 1
+
+                        if (segmentosSerpiente.Count <= 1)
+                            PerderJuego("¡La serpiente enemiga te ha atrapado!");
                         return;
                     }
                 }
             }
+        }
+
+        // Hace crecer a la enemiga 1 segmento (respetando el límite máximo)
+        private void CrecerEnemiga()
+        {
+            if (segmentosSerpienteEnemiga.Count < ENEMIGA_MAX_LARGO)
+                segmentosSerpienteEnemiga.Add(
+                    segmentosSerpienteEnemiga[segmentosSerpienteEnemiga.Count - 1]);
+        }
+
+        public void PerderJuego(string motivo)
+        {
+            timerEnemiga.Stop();
+            temporizadorAnimacion.Stop();
+            timerJuego.Stop();
+            MessageBox.Show(
+                $"{motivo}\n\nTu puntuación final es: {puntuacion}",
+                "PERDISTE",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
+            this.Close();
         }
     }
 }

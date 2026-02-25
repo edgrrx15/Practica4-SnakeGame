@@ -63,9 +63,9 @@ namespace Practica4.Properties {
         /// <summary>
         ///   Busca un recurso adaptado de tipo System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap CabezaSerpiente {
+        internal static System.Drawing.Bitmap CabezaEnemiga {
             get {
-                object obj = ResourceManager.GetObject("CabezaSerpiente", resourceCulture);
+                object obj = ResourceManager.GetObject("CabezaEnemiga", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -73,9 +73,9 @@ namespace Practica4.Properties {
         /// <summary>
         ///   Busca un recurso adaptado de tipo System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap CabezaSerpienteEnemiga {
+        internal static System.Drawing.Bitmap CabezaSerpiente {
             get {
-                object obj = ResourceManager.GetObject("CabezaSerpienteEnemiga", resourceCulture);
+                object obj = ResourceManager.GetObject("CabezaSerpiente", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
